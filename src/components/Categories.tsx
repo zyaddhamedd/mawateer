@@ -40,58 +40,104 @@ function CategoryCard({ category, index }: { category: Category; index: number }
   return (
     <Link href={`/category/${category.slug}`}>
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial="initial"
+        whileHover="hover"
+        whileTap="hover"
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className="group relative h-[450px] rounded-3xl overflow-hidden cursor-pointer bg-neutral-900 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(59,130,246,0.3)]"
+        className="relative h-[450px] rounded-3xl overflow-hidden cursor-pointer bg-neutral-900 shadow-2xl transition-all duration-500"
       >
         {/* Default Image */}
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
+        <motion.div 
+          variants={{
+            initial: { scale: 1, opacity: 1 },
+            hover: { scale: 1.05, opacity: 0 }
+          }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
           <Image
             src={category.image}
             alt={category.title}
             fill
             priority={index === 0}
-            className="object-cover transition-opacity duration-500 opacity-100 group-hover:opacity-0"
+            className="object-cover"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
-        </div>
-
+        </motion.div>
+ 
         {/* Hover Image (Crossfade) */}
-        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
+        <motion.div 
+          variants={{
+            initial: { scale: 1, opacity: 0 },
+            hover: { scale: 1.05, opacity: 1 }
+          }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
           <Image
             src={category.hoverImage}
             alt={`${category.title} hover`}
             fill
-            className="object-cover transition-opacity duration-500 opacity-0 group-hover:opacity-100"
+            className="object-cover"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
-        </div>
-
+        </motion.div>
+ 
         {/* Blue Glow Overlay */}
-        <div className="absolute inset-0 bg-blue-600/0 group-hover:bg-blue-600/10 transition-colors duration-500 pointer-events-none" />
-
+        <motion.div 
+          variants={{
+            initial: { backgroundColor: "rgba(37, 99, 235, 0)" },
+            hover: { backgroundColor: "rgba(37, 99, 235, 0.1)" }
+          }}
+          className="absolute inset-0 transition-colors duration-500 pointer-events-none" 
+        />
+ 
         {/* Dark Gradient Overlay for Text Readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
-
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80" />
+ 
         {/* Text Content */}
         <div className="absolute bottom-0 left-0 p-8 w-full text-right" dir="rtl">
           <motion.h3 
-            className="text-2xl md:text-3xl font-bold text-white mb-2 transform transition-transform duration-500 group-hover:-translate-y-1"
+            variants={{
+              initial: { y: 0 },
+              hover: { y: -4 }
+            }}
+            className="text-2xl md:text-3xl font-bold text-white mb-2 transition-transform duration-500"
           >
             {category.title}
           </motion.h3>
-          <p className="text-gray-300 text-lg opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+          <motion.p 
+            variants={{
+              initial: { opacity: 0, y: 16 },
+              hover: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-gray-300 text-lg transition-all duration-500"
+          >
             {category.subtitle}
-          </p>
+          </motion.p>
           
           {/* Hover Accent Line */}
-          <div className="mt-4 w-0 group-hover:w-full h-1 bg-blue-500 transition-all duration-500 ease-in-out" />
+          <motion.div 
+            variants={{
+              initial: { width: 0 },
+              hover: { width: "100%" }
+            }}
+            transition={{ duration: 0.5 }}
+            className="mt-4 h-1 bg-blue-500" 
+          />
         </div>
         
         {/* Subtle Shine Effect */}
-        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-20 transition-opacity duration-700 bg-gradient-to-tr from-transparent via-white to-transparent -translate-x-full group-hover:translate-x-full duration-1000 transform" />
+        <motion.div 
+          variants={{
+            initial: { x: "-100%", opacity: 0 },
+            hover: { x: "100%", opacity: 0.2 }
+          }}
+          transition={{ duration: 1 }}
+          className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white to-transparent transform" 
+        />
       </motion.div>
     </Link>
   );

@@ -33,7 +33,16 @@ export default function HeroCanvas() {
       imgH = img.naturalHeight;
       const clientW = canvas.clientWidth;
       const clientH = canvas.clientHeight;
-      scale = Math.max(clientW / imgW, clientH / imgH);
+      
+      const isMobile = window.innerWidth < 768;
+      if (isMobile) {
+        // On mobile, prioritize seeing the whole motor
+        scale = Math.min(clientW / imgW, clientH / imgH) * 0.9;
+      } else {
+        // On desktop, prioritize immersive cover
+        scale = Math.max(clientW / imgW, clientH / imgH);
+      }
+      
       x = (clientW - imgW * scale) / 2;
       y = (clientH - imgH * scale) / 2;
     };
@@ -171,7 +180,7 @@ export default function HeroCanvas() {
           
           {/* Massive Background Text - Opacity controlled by scroll (40% -> 100%) */}
           <div ref={headlineRef} className="flex flex-col items-center justify-center h-full px-4">
-            <h1 className="text-[15vw] md:text-[10vw] font-black text-white uppercase leading-[0.85] tracking-tighter text-center">
+            <h1 className="text-[14vw] md:text-[10vw] font-black text-white uppercase leading-[0.85] tracking-tighter text-center">
               ENGINEERED FOR<br />
               <span className="text-blue-600">POWER</span>
             </h1>
@@ -190,8 +199,8 @@ export default function HeroCanvas() {
           {/* Controlled dark overlay for readability instead of heavy blur */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 -z-10" />
           
-          <div className="mt-72 md:mt-80 flex flex-col items-center text-center">
-             <p ref={subtextRef} className="text-white text-lg md:text-3xl font-bold tracking-tight mb-8 drop-shadow-lg max-w-sm md:max-w-none">
+          <div className="mt-[50vh] md:mt-80 flex flex-col items-center text-center">
+             <p ref={subtextRef} className="text-white text-base md:text-3xl font-bold tracking-tight mb-8 drop-shadow-lg max-w-sm md:max-w-none">
                مصمم للأداء. مبني للقوة.
              </p>
              
